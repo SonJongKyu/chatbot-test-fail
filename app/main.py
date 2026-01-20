@@ -6,6 +6,7 @@ from app.memory.short_term import ShortTermMemory
 from app.tools.registry import ToolRegistry
 from app.tools.calculator import CalculatorTool
 from app.tools.echo import EchoTool
+from app.tools.milvus_search import MilvusSearchTool
 from app.config.settings import (
     OLLAMA_MODEL,
     OLLAMA_BASE_URL,
@@ -27,11 +28,12 @@ def main():
     registry = ToolRegistry()
     registry.register(CalculatorTool())
     registry.register(EchoTool())
+    registry.register(MilvusSearchTool())
 
     executor = Executor(registry)
     memory = ShortTermMemory()
 
-    agent = Agent(planner, executor, memory)
+    agent = Agent(planner, executor, memory, llm)
 
     print("🧠 Agent Chatbot 시작 (exit 입력 시 종료)")
     while True:

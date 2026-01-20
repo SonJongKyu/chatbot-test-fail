@@ -13,5 +13,7 @@ class Planner:
             context=context
         )
         raw = self.llm.generate(prompt)
+        print("[DEBUG] planner raw =", raw)
         parsed = parse_json(raw)
+        print("[DEBUG] planner parsed =", parsed)
         return AgentAction(**parsed)
